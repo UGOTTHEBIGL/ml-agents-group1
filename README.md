@@ -34,16 +34,16 @@ conda create -n mlagents -c conda-forge python=3.10.12
 conda activate mlagents
 python -m pip install "setuptools<81"
 ```
-3. Install grpcio 1.48.2 from the default channel - only for Mac
+3. Install grpcio 1.48.2 from the default channel - **only for Mac**
 ```bash
 conda install -c defaults "grpcio=1.48.2"
 ```
-4. Install ml-agents-envs, then ml-agents:
+4. From /ml-agents-group1 Install ml-agents-envs, then ml-agents:
 ```bash
 python -m pip install -e ./ml-agents-envs
-CMAKE_POLICY_VERSION_MINIMUM=3.5 python -m pip install -e ./ml-agents
+CMAKE_POLICY_VERSION_MINIMUM=3.5 python -m pip install -e ./ml-agents  # ON MAC
+python -m pip install -e ./ml-agents                                   # ON LINUX / WINDOWS
 ```
-> The prefix in the second command is needed on macOS, if it doesn't work on linux or windows remove it
 
 5. In Unity Hub, Add project from disk and select the `Project/` folder. The first open
    can take several minutes. If it seems stuck, see Known problems.
