@@ -1,3 +1,4 @@
 run_id,status,env_name,algorithm,os,cpu,cores,ram_total_gib,learning_rate,batch_size,buffer_size,beta,epsilon,lambd,num_epoch,tau,steps_per_update,init_entcoef,hidden_units,num_layers,max_steps,summary_freq,time_s,ram_peak_mib,final_reward
 run_001,crashed,3DBall,ppo,Windows,"Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",12,15.7,0.0003,64,12000,0.001,0.2,0.99,3,,,,128,2,500000,12000,9.1,407.4,
 run_002,completed,3DBall,ppo,Windows,"Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",12,15.7,0.0003,64,12000,0.001,0.2,0.99,3,,,,128,2,500000,12000,1067.4,637.8,100.0
+run_003,crashed,3DBall,ppo,Windows,"Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",12,15.7,0.0003,64,12000,0.001,0.2,0.99,3,,,,128,2,500000,12000,13.2,530.2,
