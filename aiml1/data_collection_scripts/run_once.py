@@ -7,18 +7,26 @@ import time
 import psutil
 import yaml
 from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+import uuid
+from datetime import datetime
 
 REWARD_TAG = "Environment/Cumulative Reward"
 OUT_CSV = "aiml1/data/runs.csv"
 
+def getRunID():
+    t = datetime.now().strftime("%Y%m%d-%H%M%S")
+    r = uuid.uuid4().hex[:6]
+    return f"{t}_{r}"
 
 def main():
     config_file = sys.argv[1]
     env_file = sys.argv[2]
-    run_id = sys.argv[3]
-
-    if os.path.exists("results/" + run_id):
-        sys.exit("run_id " + run_id + " already used")
+    run_id = getRunID()
+    
+    while os.path.exists("results/" + run_id):
+        run_id = getRunID()
+    
+    print("Run ID: ", run_id)
 
     # command to run mlagents-learn
     cmd = ["mlagents-learn", config_file, "--env=" + env_file, "--run-id=" + run_id, "--no-graphics"]

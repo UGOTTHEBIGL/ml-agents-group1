@@ -19,24 +19,23 @@ If a test id is taken, it will jump to the next automatically.
 You can stop anytime with Ctrl+C. Already finished runs will stay logged in the CSV.
 """
 
-def run_one(config, env, run_id):
+def run_one(config, env):
     cmd = [
         "python", "aiml1/data_collection_scripts/run_once.py",
         config,
         env,
-        run_id
     ]
-    print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Starting: {run_id}")
+    print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Starting new run")
     print(" ".join(cmd))
     
     try:
         result = subprocess.run(cmd)
         if result.returncode == 0:
-            print(f"✓ Finished successfully: {run_id}")
+            print(f"✓ Finished successfully!")
         else:
-            print(f"✗ Failed: {run_id}")
+            print(f"✗ Failed!")
     except KeyboardInterrupt:
-        print(f"\nStopped by user during: {run_id}")
+        print(f"\nRun stopped by user!")
         raise
 
 
